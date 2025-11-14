@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./App.css"
+import "./App.css";
 import AddTask from "./AddTask";
 import TaskList from "./TaskList";
 import SearchBar from "./SearchBar";
@@ -12,6 +12,7 @@ function App() {
 
   const handleAddTask = () => {
     if (!input.trim()) return;
+
     if (editIndex !== null) {
       const updated = [...tasks];
       updated[editIndex].text = input;
@@ -28,6 +29,7 @@ function App() {
     setInput(tasks[i].text);
     setEditIndex(i);
   };
+
   const handleToggleComplete = (i) => {
     const updated = [...tasks];
     updated[i].completed = !updated[i].completed;
@@ -40,9 +42,18 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-blue-900 via-blue-700 to-cyan-300">
-      <div className="bg-gradient-to-b from-[#1b0b8e] to-[#0f172a] text-cyan-100 rounded-3xl shadow-[0_0_30px_rgba(0,0,0,0.5)] p-10 w-[28rem] min-h-[34rem] text-center">
-        <h1 className="text-3xl font-extrabold mb-5 text-[#b6f0ff] drop-shadow-[0_0_8px_rgba(182,240,255,0.4)]">
+    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-blue-900 via-blue-700 to-cyan-300 p-4">
+      <div
+        className="
+          bg-gradient-to-b from-[#1b0b8e] to-[#0f172a] 
+          text-cyan-100 rounded-3xl shadow-[0_0_30px_rgba(0,0,0,0.5)]
+          w-full max-w-md
+          p-6 sm:p-8 md:p-10
+          min-h-[30rem]
+          text-center
+        "
+      >
+        <h1 className="text-2xl sm:text-3xl font-extrabold mb-5 text-[#b6f0ff] drop-shadow-[0_0_8px_rgba(182,240,255,0.4)]">
           To-Do List
         </h1>
 
